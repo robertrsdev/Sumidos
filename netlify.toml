@@ -1,0 +1,16 @@
+# Netlify (hospedagem com compressão). Sem etapa de build: o site é a pasta como está.
+[build]
+  publish = "."
+
+# O motor (.wasm) já é comprimido pela Netlify. O arquivo do jogo (.pck) é marcado como wasm
+# só para a Netlify também comprimir no envio; o navegador descompacta sozinho e o Godot lê os bytes.
+[[headers]]
+  for = "/index.pck"
+  [headers.values]
+    Content-Type = "application/wasm"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.wasm"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
